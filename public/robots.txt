@@ -19,6 +19,7 @@ Disallow: /my-rentals
 Disallow: /my-profile
 Disallow: /add-property
 Disallow: /edit-property/
+Disallow: /auth/action
 
 # Sitemap location
 Sitemap: https://krenter.org/sitemap.xml

@@ -37,6 +37,11 @@ export const routes: Routes = [
         m => m.DeleteAccountComponent
       )
   },
+  {
+    // Links in the mobile app's account emails (Firebase Auth "action URL")
+    path: 'auth/action',
+    loadComponent: () => import('./components/auth-action/auth-action.component').then(m => m.AuthActionComponent)
+  },
   { path: 'data-deletion-request', redirectTo: 'delete-account', pathMatch: 'full' },
   { path: 'data-deletion', redirectTo: 'delete-account', pathMatch: 'full' },
   { path: 'delete-user-data', redirectTo: 'delete-account', pathMatch: 'full' },
