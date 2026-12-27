@@ -33,7 +33,7 @@ export class SupportComponent implements OnInit {
             name: 'How do I add a new property?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Log in to your account and navigate to Add Property from the main menu. Fill in all required property details including address, price, amenities, and upload photos.'
+              text: 'Open the I Own tab and add a property with its address, details and photos. Then add your renter, the rent and the lease dates.'
             }
           },
           {
@@ -41,7 +41,7 @@ export class SupportComponent implements OnInit {
             name: 'How do I manage my rentals?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Visit the My Rentals section to view active and past rentals, track dates, rental prices, and payment histories.'
+              text: 'Owners find their properties in the I Own tab, and renters find their home in the I Rent tab.'
             }
           },
           {

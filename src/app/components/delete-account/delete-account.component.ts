@@ -113,7 +113,7 @@ export class DeleteAccountComponent implements OnInit, OnDestroy {
       `Scope: ${this.deletionForm.get('scope')?.value || 'all'}\n\n` +
       `Please ensure all personal data and profile records associated with this account are permanently removed.\n\nThank you.`
     );
-    return `mailto:krenterservices@gmail.com?subject=${subject}&body=${body}`;
+    return `mailto:service@krenter.org?subject=${subject}&body=${body}`;
   }
 
   async onSubmit(): Promise<void> {
@@ -138,17 +138,20 @@ export class DeleteAccountComponent implements OnInit, OnDestroy {
         reason: formValues.reason
       });
 
-      if (result.success && result.id) {
+      if (result.success && result.isStoredLocally) {
+        // Kept only in this browser: Krenter never received it
+        this.submissionError = 'We could not send your request. Please email service@krenter.org from your registered address.';
+      } else if (result.success && result.id) {
         this.requestId = result.id;
         this.submittedEmail = formValues.email;
         this.isStoredLocally = !!result.isStoredLocally;
         this.isSubmitted = true;
       } else {
-        this.submissionError = result.error || 'Failed to submit request. Please try again or email krenterservices@gmail.com.';
+        this.submissionError = result.error || 'Failed to submit request. Please try again or email service@krenter.org.';
       }
     } catch (err: any) {
       console.error('Error submitting deletion request:', err);
-      this.submissionError = err?.message || 'An unexpected error occurred. Please try again or email krenterservices@gmail.com.';
+      this.submissionError = err?.message || 'An unexpected error occurred. Please try again or email service@krenter.org.';
     } finally {
       this.isSubmitting = false;
       this.cdr.markForCheck();

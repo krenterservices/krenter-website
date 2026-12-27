@@ -13,8 +13,8 @@ import { SeoService } from '../../services/seo.service';
 export class PrivacyPolicyComponent implements OnInit {
   private readonly seoService = inject(SeoService);
 
-  readonly lastModifiedDate = 'September 11, 2026';
-  readonly contactEmail = 'support@krenter.app';
+  readonly lastModifiedDate = 'December 26, 2026';
+  readonly contactEmail = 'service@krenter.org';
 
   ngOnInit(): void {
     this.seoService.setSeoData({

@@ -116,9 +116,9 @@ npm run build
 
 ### Required Changes:
 1. **Update Email Address**
-   - Replace `support@krenter.app` with your actual support email
+   - Replace `service@krenter.org` with your actual support email
    - Edit: `src/app/components/support/support.component.html`
-   - Search for: `support@krenter.app`
+   - Search for: `service@krenter.org`
 
 2. **Deploy to HTTPS**
    - Ensure your domain supports HTTPS
@@ -236,7 +236,7 @@ The page provides users with three ways to get help:
 - [x] Unit tests created
 - [x] Documentation provided
 - [x] Build verified (no component errors)
-- [ ] Replace support@krenter.app with your email
+- [ ] Replace service@krenter.org with your email
 - [ ] Deploy to production hosting
 - [ ] Test on real iPhone devices
 - [ ] Add to App Store Connect

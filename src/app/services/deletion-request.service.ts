@@ -69,7 +69,7 @@ function withTimeout<T>(
 export class DeletionRequestService {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly firestore = inject(Firestore);
-  private readonly ADMIN_NOTIFICATION_EMAIL = 'krenterservices@gmail.com';
+  private readonly ADMIN_NOTIFICATION_EMAIL = 'service@krenter.org';
 
   private get isBrowser(): boolean {
     return isPlatformBrowser(this.platformId);
@@ -742,11 +742,11 @@ Summary of removed data:
 
 Note: Encrypted statutory records may be retained strictly as required by tax and financial compliance regulations.
 
-Thank you for being a part of Krenter. If you ever wish to use Krenter again in the future, you are welcome to create a new account anytime at https://krenter.app.
+Thank you for being a part of Krenter. If you ever wish to use Krenter again in the future, you are welcome to create a new account anytime at https://krenter.org.
 
 Sincerely,
 The Krenter Team
-krenterservices@gmail.com`,
+service@krenter.org`,
           html: `
             <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;">
               <div style="background-color: #198754; color: white; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px;">
@@ -775,7 +775,7 @@ krenterservices@gmail.com`,
               <p style="font-size: 14px; color: #333; margin-top: 25px;">
                 Best regards,<br>
                 <strong>The Krenter Team</strong><br>
-                <a href="mailto:krenterservices@gmail.com" style="color: #0d6efd;">krenterservices@gmail.com</a>
+                <a href="mailto:service@krenter.org" style="color: #0d6efd;">service@krenter.org</a>
               </p>
             </div>
           `,

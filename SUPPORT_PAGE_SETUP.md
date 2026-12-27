@@ -83,7 +83,7 @@ http://localhost:4200/support
 ### If You Want to Modify:
 
 #### Change Contact Email:
-Edit `/src/app/components/support/support.component.html` and replace `support@krenter.app` with your actual email.
+Edit `/src/app/components/support/support.component.html` and replace `service@krenter.org` with your actual email.
 
 #### Update App Version:
 Update the "Last Updated" date in the footer section.
@@ -155,13 +155,13 @@ Users can access it from:
 ## 📞 Contact Information
 
 The support page includes three contact methods:
-1. **Email**: support@krenter.app (edit this with your real email)
+1. **Email**: service@krenter.org (edit this with your real email)
 2. **App Store**: Message through App Store reviews
 3. **In-App Help**: 24/7 in-app assistance
 
 ---
 
-**Important**: Replace `support@krenter.app` with your actual support email address before deploying to production!
+**Important**: Replace `service@krenter.org` with your actual support email address before deploying to production!
 
 **Date Created**: May 2026
 **Status**: Ready for Production

@@ -50,6 +50,14 @@ describe('TermsOfUseComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const contactSection = compiled.querySelector('#section-contact');
     expect(contactSection).toBeTruthy();
-    expect(contactSection?.textContent).toContain('support@krenter.app');
+    expect(contactSection?.textContent).toContain('service@krenter.org');
+  });
+
+  it('should name the company, explain rent payments and offer no tenant screening', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.textContent).toContain('ONE FAMILY SERVICES LLC');
+    expect(compiled.textContent).not.toContain('Krenter, Inc.');
+    expect(compiled.querySelector('#section-payments')?.textContent).toContain('Stripe Connected Account Agreement');
+    expect(compiled.querySelector('#section-screening')?.textContent).toContain('does not offer credit');
   });
 });

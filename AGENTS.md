@@ -128,6 +128,10 @@ ng e2e
 - Includes detailed setup docs for creating collections & security rules
 - Security rules pattern: `/users/{uid}` (self-only), `/properties/{propertyId}` (owner CRUD), `/rentals/{rentalId}` (owner/renter read)
 
+## Domains
+
+`https://krenter.org` is the main address; `www.krenter.org` only redirects to it, and `app.krenter.org` is planned for the Flutter app in the browser. DNS, redirects and email links: `.agents/skills/krenter-domains/SKILL.md`.
+
 ## Common Pitfalls & Debugging
 
 1. **"Permission denied" in console**: Check Firestore rules are published; verify `ownerId`/`renterId` match `request.auth.uid`

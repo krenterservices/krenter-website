@@ -60,7 +60,7 @@ Solutions for:
 
 ### 8. Contact Support
 Multiple contact methods:
-- Email Support: support@krenter.app
+- Email Support: service@krenter.org
 - App Store Reviews: Messages through App Store
 - In-App Help: 24/7 assistance
 
@@ -166,7 +166,7 @@ A "Support" link has been added to the navbar for easy access from within the ap
 
 ## Support Contact Information
 For technical issues or page updates:
-- Email: support@krenter.app
+- Email: service@krenter.org
 - Support: Available through the app's help feature
 
 ---

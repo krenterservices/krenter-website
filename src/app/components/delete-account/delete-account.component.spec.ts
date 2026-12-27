@@ -109,7 +109,24 @@ describe('DeleteAccountComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.textContent).toContain('Deletion Request Received');
     expect(compiled.textContent).toContain('req-abc-123');
-    expect(compiled.textContent).toContain('krenterservices@gmail.com');
+    expect(compiled.textContent).toContain('service@krenter.org');
+  });
+
+  it('should not report success when the request was only stored in the browser', async () => {
+    mockDeletionService.createDeletionRequest = () =>
+      Promise.resolve({ success: true, id: 'REQ-LOCAL', isStoredLocally: true });
+
+    component.deletionForm.patchValue({
+      email: 'user@example.com',
+      name: 'Test User',
+      confirmAcknowledge: true,
+    });
+
+    await component.onSubmit();
+    fixture.detectChanges();
+
+    expect(component.isSubmitted).toBe(false);
+    expect(component.submissionError).toContain('service@krenter.org');
   });
 
   it('should handle submission errors gracefully', async () => {
@@ -152,7 +169,7 @@ describe('DeleteAccountComponent', () => {
     component.requestId = 'REQ-TEST-123';
     component.submittedEmail = 'user@example.com';
     const mailto = component.getMailtoUrl();
-    expect(mailto).toContain('mailto:krenterservices@gmail.com');
+    expect(mailto).toContain('mailto:service@krenter.org');
     expect(mailto).toContain('REQ-TEST-123');
 
     component.resetForm();

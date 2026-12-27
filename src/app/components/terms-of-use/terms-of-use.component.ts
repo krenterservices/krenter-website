@@ -13,8 +13,8 @@ import { SeoService } from '../../services/seo.service';
 export class TermsOfUseComponent implements OnInit {
   private readonly seoService = inject(SeoService);
 
-  readonly effectiveDate = 'September 11, 2026';
-  readonly contactEmail = 'support@krenter.app';
+  readonly effectiveDate = 'December 26, 2026';
+  readonly contactEmail = 'service@krenter.org';
 
   ngOnInit(): void {
     this.seoService.setSeoData({

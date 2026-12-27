@@ -43,6 +43,14 @@ describe('PrivacyPolicyComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const contactSection = compiled.querySelector('#section-contact');
     expect(contactSection).toBeTruthy();
-    expect(contactSection?.textContent).toContain('support@krenter.app');
+    expect(contactSection?.textContent).toContain('service@krenter.org');
+  });
+
+  it('should not claim features or services the app does not have', () => {
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).not.toContain('Krenter, Inc.');
+    expect(text).not.toContain('krenter.app');
+    expect(text).not.toMatch(/credit bureau|screening|crash logs/i);
+    expect(text).toContain('Mumbai');
   });
 });

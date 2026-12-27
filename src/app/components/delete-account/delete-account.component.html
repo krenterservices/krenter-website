@@ -25,7 +25,7 @@
           </div>
           <h2 class="h3 fw-bold text-dark mb-2">Deletion Request Received</h2>
           <p class="text-secondary mb-4">
-            Your request to delete data for <strong class="text-dark">{{ submittedEmail }}</strong> has been securely logged in our system. A notification has been dispatched to the Krenter administrative team at <strong>krenterservices&#64;gmail.com</strong> to take action.
+            Your request to delete data for <strong class="text-dark">{{ submittedEmail }}</strong> has been recorded. If you have questions, write to <strong>service&#64;krenter.org</strong>.
           </p>
 
           <div class="card bg-light border p-3 rounded-3 mb-4 text-start">
@@ -54,7 +54,7 @@
               <i class="bi bi-info-circle-fill fs-5 flex-shrink-0 text-primary"></i>
               <div>
                 <strong>What happens next?</strong><br>
-                Our privacy team will verify ownership of the registered account and permanently purge your credentials, properties, rental agreements, payment histories, and messages. You will receive an automated confirmation email once complete.
+                Our privacy team will verify ownership of the registered account and delete your account and the data listed on this page. We will email you when it is done.
               </div>
             </div>
           </div>
@@ -82,6 +82,9 @@
           <p class="small text-secondary mb-3">
             In compliance with <strong>Google Play Data Safety</strong> and <strong>Apple App Store Guideline 5.1.1(v)</strong>, Krenter enables users to request full account deletion and erasure of their personal information without needing to reinstall or access the mobile app.
           </p>
+          <div class="alert alert-primary border-0 rounded-3 small mb-3">
+            <strong>Fastest way:</strong> in the Krenter app, open <strong>Menu &gt; Profile &gt; Delete account</strong>. Your account is deleted immediately. Use the form below if you no longer have the app.
+          </div>
 
           <div class="row g-3 mb-3">
             <div class="col-md-6">
@@ -89,13 +92,9 @@
                 <h3 class="h6 fw-bold text-danger mb-2 d-flex align-items-center gap-1">
                   <i class="bi bi-trash3-fill"></i> What Data Will Be Deleted
                 </h3>
-                <ul class="small text-dark ps-3 mb-0">
-                  <li class="mb-1"><strong>Account Profile:</strong> Full name, registered email, phone number, address, profile photo.</li>
-                  <li class="mb-1"><strong>Property Listings:</strong> All listings created or managed by your account.</li>
-                  <li class="mb-1"><strong>Rental Records:</strong> Active and previous tenant records, landlord agreements.</li>
-                  <li class="mb-1"><strong>Payments:</strong> Payment records and transaction logs tied to your user ID.</li>
-                  <li class="mb-1"><strong>Messages:</strong> In-app chats and correspondence where your email is sender or recipient.</li>
-                </ul>
+                <p class="small text-dark mb-0">
+                  Your sign-in, profile, payout details, uploaded documents, and any property or lease that is only yours are deleted. Leases, payments and messages shared with another person stay with them, without your contact details.
+                </p>
               </div>
             </div>
 
@@ -105,9 +104,9 @@
                   <i class="bi bi-shield-check"></i> Retention & Legal Exceptions
                 </h3>
                 <ul class="small text-dark ps-3 mb-0">
-                  <li class="mb-1"><strong>Statutory Tax Records:</strong> Legally mandated lease receipts or accounting records may be preserved in encrypted archives for up to 7 years strictly to satisfy state and federal tax audits.</li>
-                  <li class="mb-1"><strong>Fraud & Dispute Prevention:</strong> Records tied to ongoing disputes or unresolved security incidents.</li>
-                  <li class="mb-1"><strong>Zero Profiling:</strong> Retained records are never used for marketing, advertising, or profiling.</li>
+                  <li class="mb-1"><strong>Signed agreements:</strong> An agreement signed by both people keeps your name and signature, because it is also the other person's contract.</li>
+                  <li class="mb-1"><strong>Payment providers:</strong> Stripe, PhonePe, Apple and Google keep their own records of payments, as the law requires.</li>
+                  <li class="mb-1"><strong>Memberships:</strong> Deleting your account does not cancel a membership bought in the App Store or on Google Play. Cancel it there first.</li>
                 </ul>
               </div>
             </div>
@@ -115,7 +114,7 @@
 
           <div class="d-flex align-items-center gap-2 small text-muted">
             <i class="bi bi-clock-history text-secondary"></i>
-            <span><strong>Processing SLA:</strong> Requests are acknowledged immediately and permanently executed within <strong>30 calendar days</strong>.</span>
+            <span>Requests made on this page are completed within <strong>30 calendar days</strong>. Deleting in the app is immediate.</span>
           </div>
         </div>
 
@@ -225,7 +224,7 @@
                   Delete Entire Account & All Associated Data (Recommended)
                 </label>
                 <div class="small text-secondary ps-4 pt-1">
-                  Permanently erases user credentials, listings, rental records, payment logs, and messages.
+                  Deletes your account and the data listed under "What Data Will Be Deleted".
                 </div>
               </div>
 
@@ -295,7 +294,7 @@
                   [class.is-invalid]="deletionForm.get('confirmAcknowledge')?.invalid && deletionForm.get('confirmAcknowledge')?.touched"
                 />
                 <label class="form-check-label small fw-semibold text-dark" for="confirmAcknowledge">
-                  I understand that this action is irreversible. Once processed, my account, properties, tenant history, payment records, and messages cannot be recovered. <span class="text-danger">*</span>
+                  I understand that this action is irreversible. Once processed, my account and the deleted data cannot be recovered. <span class="text-danger">*</span>
                 </label>
                 @if (deletionForm.get('confirmAcknowledge')?.invalid && deletionForm.get('confirmAcknowledge')?.touched) {
                 <div class="invalid-feedback small d-block">
@@ -327,8 +326,8 @@
         <!-- Direct Email Support Alternative -->
         <div class="text-center text-secondary small">
           Prefer to request deletion via email? Contact our Data Protection Officer directly at
-          <a href="mailto:krenterservices@gmail.com?subject=Krenter%20Account%20and%20Data%20Deletion%20Request" class="text-danger fw-semibold text-decoration-none">
-            krenterservices&#64;gmail.com
+          <a href="mailto:service@krenter.org?subject=Krenter%20Account%20and%20Data%20Deletion%20Request" class="text-danger fw-semibold text-decoration-none">
+            service&#64;krenter.org
           </a>.
         </div>
         }

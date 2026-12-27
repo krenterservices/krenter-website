@@ -40,7 +40,7 @@ export class HomeComponent implements OnInit {
         {
           '@context': 'https://schema.org',
           '@type': 'Organization',
-          name: 'Krenter, Inc.',
+          name: 'ONE FAMILY SERVICES LLC',
           url: 'https://krenter.org',
           logo: 'https://krenter.org/krenter-logo.png',
           sameAs: [
@@ -49,7 +49,7 @@ export class HomeComponent implements OnInit {
           ],
           contactPoint: {
             '@type': 'ContactPoint',
-            email: 'support@krenter.app',
+            email: 'service@krenter.org',
             contactType: 'Customer Support'
           }
         },
@@ -84,7 +84,7 @@ export class HomeComponent implements OnInit {
               name: 'How does Krenter handle rent payments smoothly?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Krenter enables automated, secure online rent payments via ACH bank transfer, debit cards, and credit cards with automated payment receipts, recurring schedules, and real-time tracking.'
+                text: 'In the United States, rent is paid by bank account (ACH) or card through Stripe. In India, the renter pays the owner directly by UPI, bank transfer or cash. Every lease has a payment schedule and receipts.'
               }
             },
             {
@@ -100,7 +100,7 @@ export class HomeComponent implements OnInit {
               name: 'Can landlords list and manage properties in their respective local areas?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Yes, landlords can add single-family homes, multi-family units, apartments, or rooms in their specific zip codes and geographic areas, manage listings, screen applicants, and track leases effortlessly.'
+                text: 'Yes, landlords can add single-family homes, multi-family units, apartments, or rooms in their specific zip codes and geographic areas and manage their renters and leases.'
               }
             }
           ]

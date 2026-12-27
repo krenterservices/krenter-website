@@ -42,7 +42,7 @@ export class SeoService {
       this.metaService.updateTag({ name: 'keywords', content: config.keywords });
     }
     this.metaService.updateTag({ name: 'robots', content: config.robots || 'index, follow' });
-    this.metaService.updateTag({ name: 'author', content: 'Krenter, Inc.' });
+    this.metaService.updateTag({ name: 'author', content: 'ONE FAMILY SERVICES LLC' });
 
     // 3. Open Graph Tags
     const ogTitle = config.ogTitle || config.title;
