@@ -6,27 +6,27 @@
         <div class="col-lg-10 col-xl-9">
           <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-white bg-opacity-20 backdrop-blur mb-3 hero-badge">
             <span class="badge bg-warning text-dark fw-bold rounded-pill">New</span>
-            <span class="small text-dark">The Modern Solution for Landlords & Tenants</span>
+            <span class="small text-dark">Now in your browser at app.krenter.org</span>
           </div>
           <h1 class="display-4 fw-bold mb-3 tracking-tight">
             All-in-One Property Management & Rental Solutions
           </h1>
           <p class="lead mb-4 opacity-90 mx-auto max-w-750">
-            Krenter is the trusted solution provider for both property owners and renters in their respective local areas.
-            Collect and pay rent smoothly online, resolve tenant service and maintenance requests quickly, and manage all your renting services effortlessly.
+            One app for landlords and their renters. Sign the agreement, follow the rent, share documents,
+            report a repair and send messages, on your phone or in your browser.
           </p>
           <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
-            <a routerLink="/properties" class="btn btn-warning btn-lg fw-bold px-4 py-3 rounded-pill shadow-sm text-dark cta-primary">
-              <i class="bi bi-search me-2"></i>Explore Properties
-            </a>
-            <a routerLink="/register" class="btn btn-outline-light btn-lg fw-semibold px-4 py-3 rounded-pill cta-secondary">
+            <a [href]="appLinks.getStarted" class="btn btn-warning btn-lg fw-bold px-4 py-3 rounded-pill shadow-sm text-dark cta-primary">
               Get Started Free
+            </a>
+            <a [href]="appLinks.login" class="btn btn-outline-light btn-lg fw-semibold px-4 py-3 rounded-pill cta-secondary">
+              Sign In
             </a>
           </div>
           <div class="d-flex flex-wrap justify-content-center gap-4 text-white opacity-80 small pt-2">
-            <span><i class="bi bi-check-circle-fill text-warning me-1"></i>Smooth Online Rent Payments</span>
-            <span><i class="bi bi-check-circle-fill text-warning me-1"></i>Tenant Service Requests</span>
-            <span><i class="bi bi-check-circle-fill text-warning me-1"></i>Local Area Management</span>
+            <span><i class="bi bi-check-circle-fill text-warning me-1"></i>Rent Payments & Receipts</span>
+            <span><i class="bi bi-check-circle-fill text-warning me-1"></i>Agreements Signed on Your Phone</span>
+            <span><i class="bi bi-check-circle-fill text-warning me-1"></i>Maintenance Requests</span>
           </div>
         </div>
       </div>
@@ -40,7 +40,7 @@
         <span class="text-primary fw-bold text-uppercase tracking-wide small">Tailored Solutions</span>
         <h2 class="display-6 fw-bold text-dark mt-1">Built for Both Landlords and Tenants</h2>
         <p class="text-muted mx-auto max-w-600">
-          Whether you manage a single property or multiple units across your area, or you're looking for your next home, Krenter delivers a seamless renting experience.
+          Whether you rent out one home or many, or you rent the home you live in, both sides see the same agreement, payments and requests.
         </p>
       </div>
 
@@ -58,41 +58,41 @@
               </div>
             </div>
             <p class="text-muted mb-4">
-              Maximize your rental yield and minimize vacancy with centralized tools built specifically for independent property owners in their local areas.
+              Keep every property, renter and lease in one place, and always know which rent is paid and which is due.
             </p>
             <ul class="list-unstyled mb-4 d-flex flex-column gap-3 text-secondary">
               <li class="d-flex align-items-start gap-2">
                 <i class="bi bi-check-circle-fill text-primary mt-1"></i>
                 <div>
-                  <strong class="text-dark">Smooth Online Rent Collection:</strong>
-                  <span> Automated recurring rent payments deposited directly to your bank account without delays.</span>
+                  <strong class="text-dark">Properties and renters:</strong>
+                  <span> Add your property with its address, details and photos, then invite your renter.</span>
                 </div>
               </li>
               <li class="d-flex align-items-start gap-2">
                 <i class="bi bi-check-circle-fill text-primary mt-1"></i>
                 <div>
-                  <strong class="text-dark">Tenant Maintenance Dispatch:</strong>
-                  <span> Receive photo-backed service requests instantly and track contractor repairs in real time.</span>
+                  <strong class="text-dark">Agreements:</strong>
+                  <span> Create the rental agreement, sign it on the screen and download it as a PDF.</span>
                 </div>
               </li>
               <li class="d-flex align-items-start gap-2">
                 <i class="bi bi-check-circle-fill text-primary mt-1"></i>
                 <div>
-                  <strong class="text-dark">Local Property Listings:</strong>
-                  <span> Showcase your homes, flats, and apartments to verified local tenants with full amenity details.</span>
+                  <strong class="text-dark">Rent:</strong>
+                  <span> Every lease has a payment schedule, and every payment has a receipt.</span>
                 </div>
               </li>
               <li class="d-flex align-items-start gap-2">
                 <i class="bi bi-check-circle-fill text-primary mt-1"></i>
                 <div>
-                  <strong class="text-dark">End-to-End Lease Management:</strong>
-                  <span> Organize rental contracts, security deposits, and tenant communications in one place.</span>
+                  <strong class="text-dark">Requests and messages:</strong>
+                  <span> See open maintenance requests, close them when they are done, and message your renter.</span>
                 </div>
               </li>
             </ul>
             <div class="mt-auto pt-2">
-              <a routerLink="/onboard-owner" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">
-                List Your Property
+              <a [href]="appLinks.getStarted" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">
+                Add Your Property
               </a>
             </div>
           </div>
@@ -111,41 +111,41 @@
               </div>
             </div>
             <p class="text-muted mb-4">
-              Enjoy a modern, stress-free renting lifestyle with transparent communication, convenient digital payments, and fast maintenance response times.
+              See your agreement, what you owe and when, and reach your owner without searching through old messages.
             </p>
             <ul class="list-unstyled mb-4 d-flex flex-column gap-3 text-secondary">
               <li class="d-flex align-items-start gap-2">
                 <i class="bi bi-check-circle-fill text-success mt-1"></i>
                 <div>
-                  <strong class="text-dark">Effortless Rent Payments:</strong>
-                  <span> Pay rent safely using your preferred bank ACH, debit, or credit card with instant receipts.</span>
+                  <strong class="text-dark">Pay rent:</strong>
+                  <span> By bank account (ACH) or card in the United States, and directly to the owner in India and the UAE.</span>
                 </div>
               </li>
               <li class="d-flex align-items-start gap-2">
                 <i class="bi bi-check-circle-fill text-success mt-1"></i>
                 <div>
-                  <strong class="text-dark">Instant Service Requests:</strong>
-                  <span> Submit plumbing, electrical, or general repair requests directly to your landlord with photos.</span>
+                  <strong class="text-dark">Your agreement:</strong>
+                  <span> Read and sign it on your phone, and find it again whenever you need it.</span>
                 </div>
               </li>
               <li class="d-flex align-items-start gap-2">
                 <i class="bi bi-check-circle-fill text-success mt-1"></i>
                 <div>
-                  <strong class="text-dark">Browse Local Area Rentals:</strong>
-                  <span> Search verified apartments and houses in your target neighborhood with transparent pricing.</span>
+                  <strong class="text-dark">Maintenance requests:</strong>
+                  <span> Tell your owner what is wrong and follow the request until it is closed.</span>
                 </div>
               </li>
               <li class="d-flex align-items-start gap-2">
                 <i class="bi bi-check-circle-fill text-success mt-1"></i>
                 <div>
-                  <strong class="text-dark">Complete Rental History:</strong>
-                  <span> Access your rent payment receipts, lease details, and landlord contacts 24/7.</span>
+                  <strong class="text-dark">Documents and history:</strong>
+                  <span> Share ID proofs and bills with your owner, and download your rent receipts.</span>
                 </div>
               </li>
             </ul>
             <div class="mt-auto pt-2">
-              <a routerLink="/properties" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold">
-                Find Your Next Home
+              <a [href]="appLinks.login" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold">
+                See Your Rental
               </a>
             </div>
           </div>
@@ -161,7 +161,7 @@
         <span class="text-primary fw-bold text-uppercase tracking-wide small">Core Features</span>
         <h2 class="display-6 fw-bold text-dark mt-1">Everything You Need to Manage Rentals</h2>
         <p class="text-muted mx-auto max-w-600">
-          Krenter combines powerful property management tools with an intuitive user interface for modern landlords and tenants.
+          From the first signature to the return of the deposit.
         </p>
       </div>
 
@@ -173,7 +173,7 @@
             </div>
             <h4 class="h5 fw-bold text-dark mb-2">Smooth Rent Payments</h4>
             <p class="small text-muted mb-0">
-              Automated recurring rent, flexible payment options, and automated transaction receipts for clear financial records.
+              The payment methods of your country, a clear schedule, and a receipt for every payment.
             </p>
           </div>
         </div>
@@ -185,7 +185,7 @@
             </div>
             <h4 class="h5 fw-bold text-dark mb-2">Service Requests</h4>
             <p class="small text-muted mb-0">
-              Submit and track tenant maintenance tickets with photo uploads, priority tags, and status updates until resolved.
+              Renters report a problem in a few taps. Owners see what is open and what is closed.
             </p>
           </div>
         </div>
@@ -193,11 +193,11 @@
         <div class="col-lg-3 col-sm-6">
           <div class="p-4 rounded-4 border bg-light h-100 text-center feature-box">
             <div class="feature-icon mb-3 mx-auto rounded-circle d-flex align-items-center justify-content-center">
-              <i class="bi bi-geo-alt text-primary fs-3"></i>
+              <i class="bi bi-file-earmark-text text-primary fs-3"></i>
             </div>
-            <h4 class="h5 fw-bold text-dark mb-2">Local Area Control</h4>
+            <h4 class="h5 fw-bold text-dark mb-2">Agreements & Documents</h4>
             <p class="small text-muted mb-0">
-              Manage properties across your geographic area. Connect local owners with verified local tenants seamlessly.
+              Sign on the screen, download the PDF, and keep ID proofs and bills with the lease.
             </p>
           </div>
         </div>
@@ -205,11 +205,11 @@
         <div class="col-lg-3 col-sm-6">
           <div class="p-4 rounded-4 border bg-light h-100 text-center feature-box">
             <div class="feature-icon mb-3 mx-auto rounded-circle d-flex align-items-center justify-content-center">
-              <i class="bi bi-shield-check text-primary fs-3"></i>
+              <i class="bi bi-arrow-repeat text-primary fs-3"></i>
             </div>
-            <h4 class="h5 fw-bold text-dark mb-2">Full Rental Services</h4>
+            <h4 class="h5 fw-bold text-dark mb-2">The Whole Lease</h4>
             <p class="small text-muted mb-0">
-              Digital leases, tenant communications, role-based dashboards, and complete document management.
+              Renew it, end it, or settle the deposit when the renter moves out.
             </p>
           </div>
         </div>
@@ -222,33 +222,18 @@
     <div class="container py-4">
       <div class="row align-items-center g-4">
         <div class="col-lg-7">
-          <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 mb-2">Mobile Ready</span>
-          <h2 class="display-6 fw-bold text-dark mb-3">Manage Properties Anywhere with the Krenter App</h2>
+          <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 mb-2">Phone and Browser</span>
+          <h2 class="display-6 fw-bold text-dark mb-3">Use Krenter Wherever You Are</h2>
           <p class="lead text-muted mb-4">
-            Available on iOS and Android. Landlords can approve maintenance requests and track payments on the go, while tenants can pay rent in seconds.
+            Made for iPhone, iPad, Android and the web. Sign in with the same account and see the same leases, payments and messages, in English, Spanish, Hindi and more languages.
           </p>
-          <div class="d-flex flex-wrap gap-3">
-            <a href="https://apps.apple.com" target="_blank" rel="noopener noreferrer" class="btn btn-dark d-inline-flex align-items-center gap-2 px-4 py-2 rounded-3 shadow-sm">
-              <img src="/AppIcons/appstore.png" alt="App Store" style="height: 22px;" />
-              <div class="text-start lh-1">
-                <div class="small opacity-75" style="font-size: 0.7rem;">Download on the</div>
-                <div class="fw-bold">App Store</div>
-              </div>
-            </a>
-            <a href="https://play.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-dark d-inline-flex align-items-center gap-2 px-4 py-2 rounded-3 shadow-sm">
-              <img src="/AppIcons/playstore.png" alt="Google Play" style="height: 22px;" />
-              <div class="text-start lh-1">
-                <div class="small opacity-75" style="font-size: 0.7rem;">GET IT ON</div>
-                <div class="fw-bold">Google Play</div>
-              </div>
-            </a>
-          </div>
+          <app-app-buttons buttonClass="btn-dark" />
         </div>
         <div class="col-lg-5 text-center">
           <div class="p-4 bg-white rounded-4 shadow-sm border d-inline-block">
             <img src="/krenter-logo.png" alt="Krenter App" class="img-fluid mb-3" style="max-height: 80px;" />
             <h5 class="fw-bold text-dark mb-1">Krenter Rental Platform</h5>
-            <p class="small text-muted mb-0">Smooth Renting for Everyone</p>
+            <p class="small text-muted mb-0">For owners and renters</p>
           </div>
         </div>
       </div>
@@ -268,59 +253,12 @@
 
       <div class="row justify-content-center">
         <div class="col-lg-9">
-          <div class="accordion accordion-flush" id="homeFaqAccordion">
-            <div class="accordion-item border rounded-3 mb-3">
-              <h3 class="accordion-header">
-                <button class="accordion-button fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true">
-                  What is Krenter and who is it for?
-                </button>
-              </h3>
-              <div id="faqOne" class="accordion-collapse collapse show">
-                <div class="accordion-body text-secondary">
-                  Krenter is an all-in-one property management solution designed for independent property owners, landlords, renters, and tenants. It empowers owners to manage rentals across their respective local areas, while giving tenants an easy way to pay rent and submit service requests.
-                </div>
-              </div>
-            </div>
-
-            <div class="accordion-item border rounded-3 mb-3">
-              <h3 class="accordion-header">
-                <button class="accordion-button collapsed fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo">
-                  How does Krenter handle rent payments smoothly?
-                </button>
-              </h3>
-              <div id="faqTwo" class="accordion-collapse collapse">
-                <div class="accordion-body text-secondary">
-                  Krenter provides secure, automated digital payment processing. Renters can set up auto-pay using bank ACH transfers, debit cards, or credit cards. Landlords receive funds directly with automatic receipts, eliminating late checks and manual tracking.
-                </div>
-              </div>
-            </div>
-
-            <div class="accordion-item border rounded-3 mb-3">
-              <h3 class="accordion-header">
-                <button class="accordion-button collapsed fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree">
-                  How do tenants submit maintenance and service requests?
-                </button>
-              </h3>
-              <div id="faqThree" class="accordion-collapse collapse">
-                <div class="accordion-body text-secondary">
-                  Tenants can file service tickets directly via the web or mobile app. They can describe the issue, set urgency levels, and upload photos. Property owners receive instant notifications and can coordinate contractors and update repair progress in real time.
-                </div>
-              </div>
-            </div>
-
-            <div class="accordion-item border rounded-3 mb-3">
-              <h3 class="accordion-header">
-                <button class="accordion-button collapsed fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour">
-                  Can landlords manage properties in their specific local areas?
-                </button>
-              </h3>
-              <div id="faqFour" class="accordion-collapse collapse">
-                <div class="accordion-body text-secondary">
-                  Yes! Krenter is built to support local area property management. Landlords can add properties with accurate addresses, neighborhood details, pricing, and custom amenities, connecting them directly with prospective tenants looking in those exact locations.
-                </div>
-              </div>
-            </div>
-          </div>
+          @for (faq of faqs; track faq.question) {
+            <details class="border rounded-3 p-3 mb-3" [open]="$first">
+              <summary class="fw-bold text-dark">{{ faq.question }}</summary>
+              <p class="text-secondary mt-3 mb-0">{{ faq.answer }}</p>
+            </details>
+          }
         </div>
       </div>
     </div>
@@ -329,12 +267,12 @@
   <!-- Bottom CTA Banner -->
   <section class="py-5 bg-dark text-white text-center">
     <div class="container py-4">
-      <h2 class="display-6 fw-bold mb-3">Ready to Streamline Your Rental Experience?</h2>
+      <h2 class="display-6 fw-bold mb-3">Start With Your First Property</h2>
       <p class="lead opacity-80 mb-4 mx-auto max-w-600">
-        Join hundreds of landlords and tenants already using Krenter for smooth payments and hassle-free property management.
+        Free for one property. Create your account in the browser and invite your renter.
       </p>
       <div class="d-flex flex-wrap justify-content-center gap-3">
-        <a routerLink="/register" class="btn btn-warning btn-lg fw-bold px-4 py-3 rounded-pill text-dark shadow">
+        <a [href]="appLinks.getStarted" class="btn btn-warning btn-lg fw-bold px-4 py-3 rounded-pill text-dark shadow">
           Create Free Account
         </a>
         <a routerLink="/support" class="btn btn-outline-light btn-lg fw-semibold px-4 py-3 rounded-pill">

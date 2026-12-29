@@ -2,18 +2,19 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { SeoService } from '../../services/seo.service';
+import { AppButtonsComponent } from '../app-buttons/app-buttons.component';
 
 @Component({
   selector: 'app-terms-of-use',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, AppButtonsComponent],
   templateUrl: './terms-of-use.component.html',
   styleUrl: './terms-of-use.component.scss',
 })
 export class TermsOfUseComponent implements OnInit {
   private readonly seoService = inject(SeoService);
 
-  readonly effectiveDate = 'December 26, 2026';
+  readonly effectiveDate = 'December 28, 2026';
   readonly contactEmail = 'service@krenter.org';
 
   ngOnInit(): void {

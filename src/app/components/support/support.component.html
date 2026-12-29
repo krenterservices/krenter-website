@@ -21,11 +21,11 @@
         </div>
         <div class="info-card">
           <h3>Platform</h3>
-          <p>iPhone, iPad and Android</p>
+          <p>Web browser, iPhone, iPad and Android</p>
         </div>
         <div class="info-card">
           <h3>Availability</h3>
-          <p>Apple App Store and Google Play</p>
+          <p><a [href]="appLinks.webApp">app.krenter.org</a>, Apple App Store and Google Play</p>
         </div>
       </div>
     </section>
@@ -62,8 +62,8 @@
         <div class="step">
           <div class="step-number">1</div>
           <div class="step-content">
-            <h3>Download & Install</h3>
-            <p>Install Krenter from the App Store or Google Play</p>
+            <h3>Open Krenter</h3>
+            <p>Open <a [href]="appLinks.webApp">app.krenter.org</a> in your browser, or install Krenter from the App Store or Google Play</p>
           </div>
         </div>
         <div class="step">
@@ -159,19 +159,28 @@
         </details>
 
         <details class="faq-item">
-          <summary>Is the app available on Android?</summary>
+          <summary>Can I use Krenter on a computer?</summary>
           <div class="faq-answer">
             <p>
-              Yes. Krenter is made for Android phones and tablets as well as iPhone and iPad.
+              Yes. Open <a [href]="appLinks.login">app.krenter.org</a> in your browser and sign in with the same account you use on your phone. Krenter is also made for iPhone, iPad, and Android phones and tablets.
             </p>
           </div>
         </details>
       
         <details class="faq-item">
+          <summary>Can I search for a home to rent?</summary>
+          <div class="faq-answer">
+            <p>
+              No. Krenter does not list homes for rent. It is for owners and renters who already have an agreement or are about to sign one.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
           <summary>How do I delete my account?</summary>
           <div class="faq-answer">
             <p>
-              In the app, open Menu > Profile > Delete account. If you no longer have the app, use the
+              In the app, open Menu > Profile > Delete account. If you can no longer sign in, use the
               <a routerLink="/delete-account">account deletion page</a>.
             </p>
           </div>
@@ -196,8 +205,8 @@
         <div class="troubleshooting-item">
           <h3>App Won't Load</h3>
           <p>
-            Check your internet connection and try again. If the issue persists, try restarting the app or
-            reinstalling it from the App Store or Google Play.
+            Check your internet connection and try again. If the issue persists, restart the app or
+            reinstall it. In a browser, reload the page.
           </p>
         </div>
         <div class="troubleshooting-item">
@@ -230,11 +239,11 @@
       <div class="requirements-list">
         <div class="requirement">
           <strong>Minimum Version:</strong>
-          <p>iOS or iPadOS 17.0, or Android 7.0</p>
+          <p>iOS or iPadOS 17.0, Android 7.0, or a current version of Chrome, Safari, Edge or Firefox</p>
         </div>
         <div class="requirement">
           <strong>Storage:</strong>
-          <p>Minimum 50 MB available storage</p>
+          <p>Minimum 50 MB on a phone or tablet; nothing to install in a browser</p>
         </div>
         <div class="requirement">
           <strong>Internet Connection:</strong>
@@ -242,7 +251,7 @@
         </div>
         <div class="requirement">
           <strong>Compatible Devices:</strong>
-          <p>iPhone, iPad, and Android phones and tablets</p>
+          <p>iPhone, iPad, Android phones and tablets, and computers with a web browser</p>
         </div>
       </div>
     </section>
@@ -294,7 +303,7 @@
     <!-- Last Updated Section -->
     <section class="footer-section">
       <p class="last-updated">Last Updated: December 2026</p>
-      <p class="version-info">Krenter for iPhone, iPad and Android</p>
+      <p class="version-info">Krenter for the web, iPhone, iPad and Android</p>
     </section>
   </div>
 </div>

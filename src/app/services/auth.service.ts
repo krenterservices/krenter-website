@@ -1,9 +1,8 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
-import { Auth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, authState, User } from '@angular/fire/auth';
-import { Firestore, doc, setDoc, getDoc } from '@angular/fire/firestore';
-import { UserService } from './user.service';
+import { Auth, signInWithEmailAndPassword, signOut, authState } from '@angular/fire/auth';
+import { Firestore, doc, getDoc } from '@angular/fire/firestore';
 import { map, switchMap, firstValueFrom } from 'rxjs';
 
 export interface KrenterUser {
@@ -74,8 +73,7 @@ export class AuthService {
   constructor(
     private auth: Auth,
     private firestore: Firestore,
-    private router: Router,
-    private userService: UserService
+    private router: Router
   ) {
     // Listen to auth state changes
     authState(this.auth).pipe(
@@ -159,158 +157,8 @@ export class AuthService {
   }
 
   /**
-   * Register new user with Firebase
-   */
-  async register(userData: {
-    firstName?: string;
-    lastName?: string;
-    name?: string;
-    email: string;
-    password?: string;
-    phone?: string;
-    address?: string;
-    isOwner?: boolean;
-    isRenter?: boolean;
-    isManager?: boolean;
-    roles?: ('owner' | 'renter' | 'manager')[];
-    role?: 'owner' | 'renter' | 'manager' | 'both' | string;
-  }) {
-    let userCredential = null;
-    try {
-      this.isLoading.next(true);
-
-      // Create Firebase Auth user
-      userCredential = await createUserWithEmailAndPassword(
-        this.auth,
-        userData.email,
-        userData.password || ''
-      );
-
-    } catch (error: any) {
-      this.isLoading.next(false);
-      console.error('Registration error:', error);
-      return { success: false, error: error.message };
-    }
-
-    try {
-      const firebaseUser = userCredential.user;
-
-      // Determine roles
-      const roles: ('owner' | 'renter' | 'manager')[] = userData.roles ? [...userData.roles] : [];
-      if (userData.isOwner && !roles.includes('owner')) roles.push('owner');
-      if (userData.isRenter && !roles.includes('renter')) roles.push('renter');
-      if (userData.isManager && !roles.includes('manager')) roles.push('manager');
-
-      if (roles.length === 0) {
-        if (userData.role) {
-          if (userData.role === 'both') {
-            roles.push('owner', 'renter');
-          } else if (['owner', 'renter', 'manager'].includes(userData.role)) {
-            roles.push(userData.role as any);
-          }
-        } else {
-          roles.push('renter');
-        }
-      }
-
-      let roleStr: string = roles[0];
-      if (roles.includes('owner') && roles.includes('renter')) {
-        roleStr = 'both';
-      } else if (roles.length > 1) {
-        roleStr = roles.join('&');
-      }
-
-      const firstName = userData.firstName || '';
-      const lastName = userData.lastName || '';
-      const fullName = (userData.name || `${firstName} ${lastName}`).trim() || userData.email;
-
-      // Create user profile in Firestore aligned with krenter_user.dart
-      const krenterUser: KrenterUser = {
-        id: firebaseUser.uid,
-        uid: firebaseUser.uid,
-        firstName,
-        lastName,
-        name: fullName,
-        email: userData.email,
-        phone: userData.phone || '',
-        address: userData.address || '',
-        roles,
-        role: roleStr as any,
-        createdAt: new Date()
-      };
-
-      await setDoc(doc(this.firestore, 'users', firebaseUser.uid), {
-        id: firebaseUser.uid,
-        firstName,
-        lastName,
-        email: userData.email,
-        phone: userData.phone || '',
-        address: userData.address || '',
-        name: fullName,
-        roles,
-        role: roleStr,
-        createdAt: new Date()
-      });
-
-      this.currentUserSubject.next(krenterUser);
-      this.isLoading.next(false);
-      await this.router.navigate(['/dashboard']);
-      return { success: true };
-    } catch (error: any) {
-      this.isLoading.next(false);
-      console.error('After registration, creating user error:', error);
-      return { success: false, error: error.message };
-    }
-  }
-
-  /**
-   * Mark user as owner (e.g. when onboarding a property)
-   */
-  async markUserAsOwner(uid: string): Promise<boolean> {
-    try {
-      const userDocRef = doc(this.firestore, 'users', uid);
-      const userSnap = await getDoc(userDocRef);
-      if (!userSnap.exists()) return false;
-
-      const raw = userSnap.data() as any;
-      const roles: ('owner' | 'renter' | 'manager')[] = raw.roles ? [...raw.roles] : [];
-      if (raw.role) {
-        if (raw.role === 'both') {
-          if (!roles.includes('owner')) roles.push('owner');
-          if (!roles.includes('renter')) roles.push('renter');
-        } else if (['owner', 'renter', 'manager'].includes(raw.role)) {
-          if (!roles.includes(raw.role)) roles.push(raw.role);
-        }
-      }
-
-      if (!roles.includes('owner')) {
-        roles.push('owner');
-      }
-
-      const roleStr = roles.includes('renter') ? 'both' : 'owner';
-
-      await setDoc(userDocRef, {
-        roles,
-        role: roleStr
-      }, { merge: true });
-
-      if (this.currentUserSubject.value?.uid === uid) {
-        const updatedUser: KrenterUser = {
-          ...this.currentUserSubject.value,
-          roles,
-          role: roleStr as any
-        };
-        this.currentUserSubject.next(updatedUser);
-      }
-      return true;
-    } catch (error) {
-      console.error('Error marking user as owner:', error);
-      return false;
-    }
-  }
-
-  /**
-   * Login user with Firebase
+   * Administrator sign-in for this website. Owners and renters sign in at
+   * app.krenter.org, which uses another Firebase project.
    */
   async login(credentials: { email: string, password: string }) {
     try {
@@ -325,13 +173,19 @@ export class AuthService {
       const firebaseUser = userCredential.user;
       const userProfile = await firstValueFrom(this.loadUserProfile(firebaseUser.uid));
 
+      if (userProfile && !isUserAdmin(userProfile)) {
+        await signOut(this.auth);
+        this.isLoading.next(false);
+        return { success: false, error: 'This sign-in is only for Krenter administrators.' };
+      }
+
       if (userProfile) {
         this.currentUserSubject.next(userProfile);
         this.isLoading.next(false);
-        const navigated = await this.router.navigate(['/dashboard']);
+        const navigated = await this.router.navigate(['/admin/deletion-requests']);
 
         if (!navigated) {
-          return { success: false, error: 'Unable to open your dashboard. Please try again.' };
+          return { success: false, error: 'Unable to open the page. Please try again.' };
         }
 
         return { success: true };
@@ -355,7 +209,7 @@ export class AuthService {
       await signOut(this.auth);
       this.currentUserSubject.next(null);
       this.isLoading.next(false);
-      this.router.navigate(['/login']);
+      this.router.navigate(['/admin/login']);
     } catch (error) {
       this.isLoading.next(false);
       console.error('Logout error:', error);

@@ -83,7 +83,7 @@
             In compliance with <strong>Google Play Data Safety</strong> and <strong>Apple App Store Guideline 5.1.1(v)</strong>, Krenter enables users to request full account deletion and erasure of their personal information without needing to reinstall or access the mobile app.
           </p>
           <div class="alert alert-primary border-0 rounded-3 small mb-3">
-            <strong>Fastest way:</strong> in the Krenter app, open <strong>Menu &gt; Profile &gt; Delete account</strong>. Your account is deleted immediately. Use the form below if you no longer have the app.
+            <strong>Fastest way:</strong> in the Krenter app, on your phone or at <a href="https://app.krenter.org/#/login" class="alert-link">app.krenter.org</a>, open <strong>Menu &gt; Profile &gt; Delete account</strong>. Your account is deleted immediately. Use the form below if you can no longer sign in.
           </div>
 
           <div class="row g-3 mb-3">
@@ -152,7 +152,7 @@
               </div>
               }
               <div class="form-text small">
-                Must be the email address used to sign in to the Krenter app or website.
+                Must be the email address used to sign in to the Krenter app.
               </div>
             </div>
 
@@ -240,7 +240,7 @@
                   Delete Specific Data Only (Keep active account login)
                 </label>
                 <div class="small text-secondary ps-4 pt-1">
-                  Allows you to retain your login while deleting specific listings, messages, or documents.
+                  Allows you to retain your login while deleting specific properties, messages, or documents.
                 </div>
               </div>
             </div>
@@ -255,7 +255,7 @@
                 id="specificDataDetails"
                 rows="3"
                 class="form-control"
-                placeholder="Please describe which property listings, messages, or documents you want removed..."
+                placeholder="Please describe which properties, messages, or documents you want removed..."
                 formControlName="specificDataDetails"
                 [class.is-invalid]="deletionForm.get('specificDataDetails')?.invalid && deletionForm.get('specificDataDetails')?.touched"
               ></textarea>

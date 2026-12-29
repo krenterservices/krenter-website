@@ -42,7 +42,7 @@ $s: 0 2px 8px rgba(0,0,0,.1);
   h2 { @include hdr; }
   .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
   .step { display: flex; gap: 1rem; @include crd;
-    .step-number { min-width: 40px; height: 40px; background: $p; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+    .step-number { width: 40px; height: 40px; background: $p; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
     h3 { color: #333; margin: 0 0 .5rem 0; font-size: 1rem; font-weight: 600; }
     p { color: #666; margin: 0; font-size: .9rem; }
   }
@@ -126,7 +126,7 @@ $s: 0 2px 8px rgba(0,0,0,.1);
     h1 { font-size: 1.3rem; }
   }
   .step { flex-direction: column;
-    .step-number { min-width: 30px; height: 30px; font-size: .8rem; }
+    .step-number { width: 30px; height: 30px; font-size: .8rem; }
   }
 }
 

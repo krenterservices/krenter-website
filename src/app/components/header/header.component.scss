@@ -71,34 +71,6 @@ $primary-hover: #d96f16;
   }
 }
 
-/* User Avatar & Role Badge */
-.user-avatar-badge {
-  width: 32px;
-  height: 32px;
-  font-size: 0.8rem;
-  background: linear-gradient(135deg, $primary-color 0%, #f79e4d 100%);
-  flex-shrink: 0;
-}
-
-.role-badge {
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  padding: 0.15rem 0.45rem;
-}
-
-.text-primary {
-  color: $primary-color !important;
-}
-
-.bg-primary-subtle {
-  background-color: rgba(239, 129, 36, 0.12) !important;
-}
-
-.border-primary-subtle {
-  border-color: rgba(239, 129, 36, 0.3) !important;
-}
-
 /* Buttons */
 .btn-primary {
   background-color: $primary-color !important;

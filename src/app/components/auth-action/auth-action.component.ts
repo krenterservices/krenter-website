@@ -2,6 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { Component, OnInit, PLATFORM_ID, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { appLinks } from '../../config/app-links';
 import { AuthActionError, AuthActionResult, AuthActionService } from '../../services/auth-action.service';
 import { SeoService } from '../../services/seo.service';
 
@@ -21,6 +22,7 @@ type View = 'working' | 'reset-form' | 'success' | 'error';
   templateUrl: './auth-action.component.html',
 })
 export class AuthActionComponent implements OnInit {
+  readonly appLinks = appLinks;
   private readonly route = inject(ActivatedRoute);
   private readonly actions = inject(AuthActionService);
   private readonly seo = inject(SeoService);

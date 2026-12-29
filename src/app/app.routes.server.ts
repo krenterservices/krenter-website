@@ -1,31 +1,16 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
+import { routes } from './app.routes';
+
+const isAdmin = (path: string) => path.startsWith('admin/') || path === 'deletion-requests';
 
 export const serverRoutes: ServerRoute[] = [
-  {
-    path: 'property/:id',
-    renderMode: RenderMode.Prerender,
-    // IMPORTANT: You need to replace this with actual logic to fetch property IDs from your backend.
-    // This is a placeholder example.
-    getPrerenderParams: async () => {
-      // In a real application, you would fetch IDs from a database or API.
-      // Example: const propertyIds = await fetchPropertyIdsFromFirestore();
-      // For now, returning a static ID.
-      return [{ id: '123' }]; // Replace '123' with actual property IDs
-    },
-  },
-  {
-    path: 'edit-property/:id',
-    renderMode: RenderMode.Prerender,
-    // IMPORTANT: You need to replace this with actual logic to fetch property IDs from your backend.
-    // This is a placeholder example.
-    getPrerenderParams: async () => {
-      // In a real application, you would fetch IDs from a database or API.
-      // For now, returning a static ID.
-      return [{ id: '456' }]; // Replace '456' with actual property IDs
-    },
-  },
-  {
-    path: '**',
-    renderMode: RenderMode.Prerender,
-  },
+  ...routes
+    .map(route => route.path ?? '')
+    .filter(path => path !== '**')
+    // Who is signed in is only known in the browser
+    .map((path): ServerRoute =>
+      isAdmin(path) ? { path, renderMode: RenderMode.Client } : { path, renderMode: RenderMode.Prerender }
+    ),
+  // Any other address: the "Page Not Found" page, with the right status
+  { path: '**', renderMode: RenderMode.Server, status: 404 },
 ];

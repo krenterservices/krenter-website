@@ -30,9 +30,9 @@ describe('NotFoundComponent', () => {
     expect(compiled.querySelector('h1')?.textContent).toContain('Page Not Found');
   });
 
-  it('should have navigation links back to home and properties', () => {
+  it('should have navigation links back to home and to the web app', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('a[routerLink="/"]')).toBeTruthy();
-    expect(compiled.querySelector('a[routerLink="/properties"]')).toBeTruthy();
+    expect(compiled.querySelector('a[href="https://app.krenter.org/"]')).toBeTruthy();
   });
 });

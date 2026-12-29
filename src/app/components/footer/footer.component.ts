@@ -1,14 +1,16 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { appLinks } from '../../config/app-links';
+import { AppButtonsComponent } from '../app-buttons/app-buttons.component';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink, AppButtonsComponent],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
 })
 export class FooterComponent {
+  readonly appLinks = appLinks;
   readonly currentYear = new Date().getFullYear();
 }

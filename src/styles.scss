@@ -8,6 +8,10 @@
 // Import Bootstrap SCSS (uses the package's scss files). This makes Bootstrap variables, mixins and utilities available.
 @import "bootstrap/scss/bootstrap";
 
+// The "bi bi-..." icons used in the templates
+$bootstrap-icons-font-dir: "bootstrap-icons/font/fonts";
+@import "bootstrap-icons/font/bootstrap-icons";
+
 // Place any global project-wide styles below. Keep UI-specific overrides scoped to component .scss files where possible.
 body {
   font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;

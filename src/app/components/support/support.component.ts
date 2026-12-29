@@ -1,6 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { appLinks } from '../../config/app-links';
 import { SeoService } from '../../services/seo.service';
 
 @Component({
@@ -11,13 +12,14 @@ import { SeoService } from '../../services/seo.service';
   styleUrl: './support.component.scss'
 })
 export class SupportComponent implements OnInit {
+  readonly appLinks = appLinks;
   private readonly seoService = inject(SeoService);
 
   ngOnInit(): void {
     this.seoService.setSeoData({
       title: 'Support Center & FAQs | Krenter Property Management',
       description:
-        'Get help with Krenter property management platform. Find answers to common questions about rent payments, tenant maintenance requests, and property listings.',
+        'Get help with Krenter property management platform. Find answers to common questions about rent payments, maintenance requests, your account, and using Krenter in your browser.',
       keywords:
         'Krenter support, property management help, landlord questions, tenant service help, rent payment support',
       canonicalUrl: 'https://krenter.org/support',

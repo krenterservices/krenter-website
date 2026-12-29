@@ -9,18 +9,9 @@
           </a>
         </div>
         <p class="text-secondary small mb-3">
-          Krenter simplifies rental property management for independent landlords and tenants. Manage properties, collect rent, and coordinate maintenance effortlessly.
+          One app for landlords and tenants: rental agreements, rent, documents, maintenance requests and messages.
         </p>
-        <div class="d-flex gap-2">
-          <a href="https://apps.apple.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm d-inline-flex align-items-center gap-2 py-1 px-2">
-            <img src="/AppIcons/appstore.png" alt="App Store" style="height: 18px;" />
-            <span class="small">App Store</span>
-          </a>
-          <a href="https://play.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm d-inline-flex align-items-center gap-2 py-1 px-2">
-            <img src="/AppIcons/playstore.png" alt="Google Play" style="height: 18px;" />
-            <span class="small">Google Play</span>
-          </a>
-        </div>
+        <app-app-buttons buttonClass="btn-outline-light" />
       </div>
 
       <!-- Quick Links -->
@@ -28,9 +19,8 @@
         <h6 class="text-uppercase fw-bold text-light mb-3 tracking-wide small">Product</h6>
         <ul class="list-unstyled small mb-0">
           <li class="mb-2"><a routerLink="/" class="text-secondary text-decoration-none footer-link">Home</a></li>
-          <li class="mb-2"><a routerLink="/properties" class="text-secondary text-decoration-none footer-link">Browse Properties</a></li>
           <li class="mb-2"><a routerLink="/support" class="text-secondary text-decoration-none footer-link">Support Center</a></li>
-          <li class="mb-2"><a routerLink="/login" class="text-secondary text-decoration-none footer-link">Sign In</a></li>
+          <li class="mb-2"><a [href]="appLinks.login" class="text-secondary text-decoration-none footer-link">Sign In</a></li>
         </ul>
       </div>
 
@@ -77,7 +67,7 @@
     <!-- Bottom Bar -->
     <div class="border-top border-secondary border-opacity-25 pt-3 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
       <div class="text-secondary small text-center text-md-start">
-        © {{ currentYear }} ONE FAMILY SERVICES LLC. All rights reserved. Built for iOS, Android, and Web.
+        © {{ currentYear }} ONE FAMILY SERVICES LLC. All rights reserved. For iPhone, iPad, Android and the web.
       </div>
       <div class="d-flex gap-3 small">
         <a routerLink="/privacy-policy" class="text-secondary text-decoration-none footer-link">Privacy</a>

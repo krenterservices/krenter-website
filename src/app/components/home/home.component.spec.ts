@@ -45,6 +45,20 @@ describe('HomeComponent', () => {
 
   it('should render FAQ section', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('#home-faqs')).toBeTruthy();
+    expect(compiled.querySelectorAll('#home-faqs details').length).toBe(component.faqs.length);
+  });
+
+  it('sends visitors to the web app', () => {
+    const links = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('a'));
+    const href = (text: string) => links.find(a => a.textContent?.trim() === text)?.getAttribute('href');
+    expect(href('Sign In')).toBe('https://app.krenter.org/#/login');
+    expect(href('Get Started Free')).toBe('https://app.krenter.org/#/onboarding');
+  });
+
+  it('does not offer a property search', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.textContent).not.toMatch(/browse (properties|local)|explore|listings|next home/i);
+    expect(compiled.querySelector('a[href^="/propert"]')).toBeNull();
+    expect(document.querySelector('#krenter-seo-schema')?.textContent).not.toContain('SearchAction');
   });
 });

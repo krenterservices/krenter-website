@@ -97,7 +97,6 @@ $primary-hover: #d96f16;
   }
 }
 
-.accordion-button:not(.collapsed) {
-  color: $primary-color;
-  background-color: rgba(239, 129, 36, 0.08);
+details[open] > summary {
+  color: $primary-color !important;
 }

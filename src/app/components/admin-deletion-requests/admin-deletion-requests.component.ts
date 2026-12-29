@@ -56,6 +56,10 @@ export class AdminDeletionRequestsComponent implements OnInit, OnDestroy {
     return this.authService.isAdmin(this.currentUser);
   }
 
+  logout(): Promise<void> {
+    return this.authService.logout();
+  }
+
   async loadRequests(): Promise<void> {
     this.isLoading = true;
     try {

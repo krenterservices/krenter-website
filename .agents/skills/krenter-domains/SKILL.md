@@ -10,10 +10,10 @@ description: >-
 |---|---|---|
 | `krenter.org` | This website, the main (canonical) address | App Hosting backend `krenter-website`, `us-east4`, project `krenter-prod` |
 | `www.krenter.org` | 301 redirect to `krenter.org`, same path | Same backend, a second custom domain set to redirect |
-| `app.krenter.org` | Planned: the Flutter app in the browser | Firebase Hosting site `krenter-app`, project `krenter-prod`. DNS: CNAME, Host `app`, value `krenter-app.web.app` |
+| `app.krenter.org` | The Flutter app in the browser: login, sign-up and everything after it | Firebase Hosting site `krenter-app`, project `krenter-prod`. DNS: CNAME, Host `app`, value `krenter-app.web.app` |
 
-State on 2026-12-22: `krenter.org` is live. `www` and `app` have no DNS records
-yet. Check before relying on this: `dig +short www.krenter.org`.
+State on 2026-12-28: `krenter.org` and `app.krenter.org` are live. Check with
+`dig +short app.krenter.org` before relying on this.
 
 ## Rules
 
@@ -29,7 +29,7 @@ yet. Check before relying on this: `dig +short www.krenter.org`.
   `firebase=krenter-prod` TXT records (email from `noreply@krenter.org`).
 - `src/server.ts` `allowedHosts` must list every host the site itself is
   served on.
-- This site's own login uses the project `krenterkapp`; the mobile app uses
+- This site's administrator login uses the project `krenterkapp`; the mobile app uses
   `krenter-prod` (`src/app/config/app-auth.config.ts`). A session on one is not
   a session on the other.
 
@@ -57,6 +57,9 @@ Function with a link made by the Admin SDK.
 
 ## Sending people to the web app
 
-Once `app.krenter.org` is live, link to it as "Use KRenter in your browser"
-next to the store links. Don't link to it earlier. What the Flutter app still
+All links are in `src/app/config/app-links.ts`. The web app keeps its pages
+after a `#`: its login page is `https://app.krenter.org/#/login` and its "Get Started"
+screens are `https://app.krenter.org/#/onboarding`. Old addresses of
+this site (`/login`, `/register`, `/dashboard`, ...) redirect there
+(`src/app/config/moved-pages.ts`). What the Flutter app still
 needs is in its repo: `.claude/skills/krenter-app-web/SKILL.md`.

@@ -2,18 +2,19 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { SeoService } from '../../services/seo.service';
+import { AppButtonsComponent } from '../app-buttons/app-buttons.component';
 
 @Component({
   selector: 'app-privacy-policy',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, AppButtonsComponent],
   templateUrl: './privacy-policy.component.html',
   styleUrl: './privacy-policy.component.scss',
 })
 export class PrivacyPolicyComponent implements OnInit {
   private readonly seoService = inject(SeoService);
 
-  readonly lastModifiedDate = 'December 26, 2026';
+  readonly lastModifiedDate = 'December 28, 2026';
   readonly contactEmail = 'service@krenter.org';
 
   ngOnInit(): void {

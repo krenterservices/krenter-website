@@ -6,6 +6,7 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import { movedPageUrl } from './app/config/moved-pages';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -20,16 +21,17 @@ const angularApp = new AngularNodeAppEngine({
 });
 
 /**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
+ * Login, sign-up and the signed-in pages now live at app.krenter.org.
+ * Not permanent (302), so browsers don't remember it if a page comes back.
  */
+app.use((req, res, next) => {
+  const url = movedPageUrl(req.path);
+  if (url) {
+    res.redirect(302, url);
+  } else {
+    next();
+  }
+});
 
 /**
  * Serve static files from /browser

@@ -51,6 +51,12 @@
             </form>
           }
 
+          @if (view() === 'success') {
+            <div class="mt-4">
+              <a [href]="appLinks.login" class="btn btn-outline-primary rounded-pill px-4">Open Krenter in your browser</a>
+            </div>
+          }
+
           @if (view() === 'error') {
             <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
               @if (canRetry()) {
