@@ -18,6 +18,11 @@ export const routes: Routes = [
   { path: 'terms-of-use', component: TermsOfUseComponent },
   { path: 'termsofuse', component: TermsOfUseComponent },
   {
+    // "Download the App" in the app's emails
+    path: 'download',
+    loadComponent: () => import('./components/download/download.component').then(m => m.DownloadComponent)
+  },
+  {
     path: 'delete-account',
     loadComponent: () =>
       import('./components/delete-account/delete-account.component').then(

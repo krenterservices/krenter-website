@@ -1,0 +1,52 @@
+<div class="bg-light py-5">
+  <div class="container py-3">
+    <div class="text-center mb-4">
+      <h1 class="h2 fw-bold text-dark mb-2">Get KRenter</h1>
+      <p class="text-muted mb-0">Sign in with the email address or phone number your owner added for you.</p>
+    </div>
+
+    <div class="row justify-content-center g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100 p-4">
+          <h2 class="h5 fw-bold"><i class="bi bi-globe me-2" aria-hidden="true"></i>In your browser</h2>
+          <p class="text-muted">Works on any phone or computer. Nothing to install.</p>
+          <a [href]="links.webApp" class="btn btn-primary rounded-pill fw-semibold mt-auto">Open KRenter</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100 p-4">
+          <h2 class="h5 fw-bold"><i class="bi bi-android2 me-2" aria-hidden="true"></i>Android</h2>
+          @if (storesPublished()) {
+            <p class="text-muted">Install KRenter from Google Play.</p>
+            <a [href]="links.googlePlay" class="btn btn-outline-dark rounded-pill fw-semibold mt-auto">Google Play</a>
+          } @else {
+            <p class="text-muted mb-2">This is a test version. Google Play needs a setting turned on first:</p>
+            <ol class="text-muted small ps-3">
+              <li>Open the Play Store, tap your picture, then <strong>Settings</strong>.</li>
+              <li>Under <strong>About</strong>, tap <strong>Play Store version</strong> 7 times.</li>
+              <li>Under <strong>General</strong>, turn on <strong>Internal app sharing</strong>.</li>
+              <li>Come back here and tap the button.</li>
+            </ol>
+            <a [href]="links.androidTest" class="btn btn-outline-dark rounded-pill fw-semibold mt-auto">Install the test version</a>
+          }
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100 p-4">
+          <h2 class="h5 fw-bold"><i class="bi bi-apple me-2" aria-hidden="true"></i>iPhone and iPad</h2>
+          @if (storesPublished()) {
+            <p class="text-muted">Install KRenter from the App Store.</p>
+            <a [href]="links.appStore" class="btn btn-outline-dark rounded-pill fw-semibold mt-auto">App Store</a>
+          } @else if (iosTest()) {
+            <p class="text-muted">This is a test version. It opens in Apple's free TestFlight app.</p>
+            <a [href]="iosTest()" class="btn btn-outline-dark rounded-pill fw-semibold mt-auto">Join in TestFlight</a>
+          } @else {
+            <p class="text-muted mb-0">The iPhone app is coming soon. Until then, use KRenter in your browser.</p>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
