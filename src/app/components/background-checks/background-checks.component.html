@@ -1,0 +1,148 @@
+<div class="bg-light py-5">
+  <div class="container py-3">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <header class="mb-4">
+          <h1 class="h2 fw-bold text-dark mb-3">Background checks in KRenter</h1>
+          <p class="lead mb-2">
+            <strong>KRenter does not carry out background checks itself. Other companies do.</strong>
+            After the renter agrees, KRenter sends the request to those companies online and shows the owner what they answer.
+          </p>
+          <p class="mb-2">
+            There is one exception: <a routerLink="/background-checks" fragment="aadhaar">the Aadhaar card check</a> is done automatically by our software.
+          </p>
+          <p class="text-muted small mb-0">Last updated: {{ lastUpdated }}</p>
+        </header>
+
+        <div class="row g-4 mb-5">
+          <div class="col-md-6">
+            <section id="what-we-do" class="card border-0 shadow-sm rounded-4 h-100 p-4">
+              <h2 class="h5 fw-bold"><i class="bi bi-check-circle-fill text-success me-2" aria-hidden="true"></i>What KRenter does</h2>
+              <ul class="mb-0 ps-3">
+                <li class="mb-2">Asks the renter for permission, and shows who gets which details.</li>
+                <li class="mb-2">Sends the request to the companies the renter agreed to.</li>
+                <li>Shows their answer to the owner, and to the renter when the owner shares it.</li>
+              </ul>
+            </section>
+          </div>
+          <div class="col-md-6">
+            <section id="what-we-never-do" class="card border-0 shadow-sm rounded-4 h-100 p-4">
+              <h2 class="h5 fw-bold"><i class="bi bi-x-circle-fill text-danger me-2" aria-hidden="true"></i>What KRenter does not do</h2>
+              <ul class="mb-0 ps-3">
+                <li class="mb-2">Visit anyone's home, workplace or address, or meet anyone in person.</li>
+                <li class="mb-2">Have staff inspect or approve ID documents.</li>
+                <li class="mb-2">Search court, police or credit records itself, or write the reports.</li>
+                <li>Score or recommend renters, or decide who gets a home.</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <section id="companies" class="mb-5">
+          <h2 class="h4 fw-bold">Who carries out each check</h2>
+          <p>
+            A check marked "Not available yet" cannot be ordered, and nothing is sent for it. We update this list before a new company receives anyone's details.
+          </p>
+          <ul class="list-unstyled bg-white rounded-4 shadow-sm px-4 mb-0">
+            @for (item of checks; track item.check + item.country; let last = $last) {
+              <li class="row gx-4 gy-2 py-3" [class.border-bottom]="!last">
+                <div class="col-md-3">
+                  <h3 class="h6 fw-bold mb-0">{{ item.check }}</h3>
+                  <div class="small text-muted mb-1">{{ item.country }}</div>
+                  @if (item.available) {
+                    <span class="badge text-bg-success">Available</span>
+                  } @else {
+                    <span class="badge text-bg-secondary">Not available yet</span>
+                  }
+                </div>
+                <div class="col-md-5">
+                  @if (item.website) {
+                    <a [href]="item.website" target="_blank" rel="noopener" class="fw-semibold">{{ item.provider }}</a>
+                  } @else {
+                    <span class="fw-semibold">{{ item.provider }}</span>
+                  }
+                  @if (item.providerNote) {
+                    <div class="small text-muted">{{ item.providerNote }}</div>
+                  }
+                </div>
+                <div class="col-md-4 small"><strong>What KRenter sends:</strong> {{ item.receives }}</div>
+              </li>
+            }
+          </ul>
+          <p class="small text-muted mt-3 mb-0">
+            Other services we use for this: Google Cloud stores the requests and results and sends our emails. Stripe (United States) and PhonePe (India) take the owner's payment and do not get the results.
+          </p>
+        </section>
+
+        <section id="aadhaar" class="mb-5">
+          <h2 class="h4 fw-bold">The Aadhaar card check</h2>
+          <p>
+            This is the only check done by KRenter's own software instead of another company. The renter scans the QR code on their own card. The software checks the digital signature that UIDAI, the government body behind Aadhaar, puts in every code, and whether the name matches.
+          </p>
+          <ul>
+            <li>It is automatic. Nobody at KRenter looks at the card.</li>
+            <li>We keep the result, the date of the card and whether the name matches. We never keep the number, the photo or a copy.</li>
+            <li>It shows that a card is genuine, not who is holding it.</li>
+            <li>KRenter is not part of UIDAI and does not act for it.</li>
+          </ul>
+          <p class="mb-0">
+            Documents a renter uploads in the app are something else: they are for the owner to look at, and KRenter does not check them.
+          </p>
+        </section>
+
+        <section id="steps" class="mb-5">
+          <h2 class="h4 fw-bold">How it works</h2>
+          <ol class="mb-0">
+            <li class="mb-2"><strong>The owner asks.</strong> The owner or the property's manager chooses the checks.</li>
+            <li class="mb-2"><strong>The renter decides.</strong> The renter sees each check, the company and the details it gets, and approves or rejects. Without an answer, the request ends after 14 days.</li>
+            <li class="mb-2"><strong>The owner pays.</strong> Only after the renter approved. The renter pays nothing.</li>
+            <li class="mb-2"><strong>The companies check.</strong> This can take from a few minutes to several days.</li>
+            <li><strong>The result appears in KRenter.</strong> The owner and the property's manager see it. The renter sees it when the owner shares it.</li>
+          </ol>
+        </section>
+
+        <div class="row g-4 mb-5">
+          <div class="col-md-6">
+            <section id="renters" class="card border-0 shadow-sm rounded-4 h-100 p-4">
+              <h2 class="h5 fw-bold">If you are the renter</h2>
+              <ul class="mb-0 ps-3">
+                <li class="mb-2">It is your choice. Nothing starts unless you approve, and you can withdraw until the owner has paid.</li>
+                <li class="mb-2">A result can be wrong, or about someone else with the same name. Ask the company that made it to correct it. If you don't know how to reach it, write to us.</li>
+                <li class="mb-2">KRenter never asks for your Aadhaar number, Social Security number or a code by phone, email or message.</li>
+                <li>If you delete your KRenter account, the results about you are deleted from KRenter too. The companies keep their own records.</li>
+              </ul>
+            </section>
+          </div>
+          <div class="col-md-6">
+            <section id="owners" class="card border-0 shadow-sm rounded-4 h-100 p-4">
+              <h2 class="h5 fw-bold">If you are the owner or manager</h2>
+              <ul class="mb-0 ps-3">
+                <li class="mb-2">The decision is yours. Results come from other companies and can be incomplete, out of date or wrong.</li>
+                <li class="mb-2">Use a report only to decide about renting to this person. Keep it private and follow the laws against discrimination.</li>
+                <li class="mb-2">If a check you paid for cannot be done, we refund the price of that check.</li>
+                <li><strong>In the United States:</strong> if a report is a reason to turn someone down, or to ask for a co-signer, a larger deposit or more rent, you must tell them, name the company that made it, and tell them they can get a free copy and dispute it.</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <section id="partner-companies" class="mb-5">
+          <h2 class="h4 fw-bold">If you are a company that does checks</h2>
+          <p class="mb-0">
+            You get an order only after the renter approved it. It contains the details listed above, for that check only. You send the result back through your own system or a private link. To work with us, write to
+            <a href="mailto:{{ contactEmail }}">{{ contactEmail }}</a>.
+          </p>
+        </section>
+
+        <section id="questions" class="card border-0 shadow-sm rounded-4 p-4">
+          <h2 class="h5 fw-bold">Questions</h2>
+          <p class="mb-0">
+            Write to <a href="mailto:{{ contactEmail }}">{{ contactEmail }}</a>. See also our
+            <a routerLink="/privacy-policy" fragment="section-third-parties">Privacy Policy</a> and
+            <a routerLink="/terms" fragment="section-screening">Terms of Use</a>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

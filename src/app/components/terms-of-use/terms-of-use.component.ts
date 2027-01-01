@@ -14,7 +14,7 @@ import { AppButtonsComponent } from '../app-buttons/app-buttons.component';
 export class TermsOfUseComponent implements OnInit {
   private readonly seoService = inject(SeoService);
 
-  readonly effectiveDate = 'December 28, 2026';
+  readonly effectiveDate = 'December 31, 2026';
   readonly contactEmail = 'service@krenter.org';
 
   ngOnInit(): void {

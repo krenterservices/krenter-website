@@ -92,7 +92,7 @@
             <a class="nav-link px-2 py-1 text-secondary" href="#section-restrictions" (click)="scrollToSection('section-restrictions', $event)">8. Restrictions</a>
             <a class="nav-link px-2 py-1 text-secondary" href="#section-payments" (click)="scrollToSection('section-payments', $event)">9. Payments & Fees</a>
             <a class="nav-link px-2 py-1 text-secondary" href="#section-electronic" (click)="scrollToSection('section-electronic', $event)">10. Electronic Disclosures</a>
-            <a class="nav-link px-2 py-1 text-secondary" href="#section-screening" (click)="scrollToSection('section-screening', $event)">11. No Tenant Screening</a>
+            <a class="nav-link px-2 py-1 text-secondary" href="#section-screening" (click)="scrollToSection('section-screening', $event)">11. Background Checks</a>
             <a class="nav-link px-2 py-1 text-secondary" href="#section-relationship" (click)="scrollToSection('section-relationship', $event)">12. Landlord-Tenant Relations</a>
             <a class="nav-link px-2 py-1 text-secondary" href="#section-photos" (click)="scrollToSection('section-photos', $event)">13. Property Media Rights</a>
             <a class="nav-link px-2 py-1 text-secondary" href="#section-shared-info" (click)="scrollToSection('section-shared-info', $event)">14. Shared Information</a>
@@ -146,6 +146,7 @@
               <li class="mb-2">• <strong>Rent Payments:</strong> A payment schedule with receipts. In the United States rent can be paid by bank account (ACH) or card through Stripe. In India the renter pays the owner directly by UPI, bank transfer or cash.</li>
               <li class="mb-2">• <strong>Agreements & Documents:</strong> Rental agreements signed on the phone, and documents shared between the owner and the renter.</li>
               <li class="mb-2">• <strong>Maintenance Requests:</strong> Requests from the renter that the owner follows until they are closed.</li>
+              <li class="mb-2">• <strong>Background Checks:</strong> An owner can ask a renter for a background check. Other companies carry it out, after the renter approves. See Section 11.</li>
               <li class="mb-2">• <strong>Property Management:</strong> Tools for owners to add properties and manage their renters.</li>
               <li class="mb-2">• <strong>Access:</strong> Krenter runs in a web browser at app.krenter.org and as iOS (Apple App Store) and Android (Google Play Store) applications.</li>
             </ul>
@@ -253,6 +254,7 @@
                 <li class="mb-2">• <strong>Rent in India:</strong> The renter pays the rent directly to the owner by UPI, bank transfer or cash. Krenter does not receive that rent. Krenter's service fee, with GST, is paid separately by UPI where it applies.</li>
                 <li class="mb-2">• <strong>Failed Payments, Refunds and Disputes:</strong> A bank payment can take several business days and can fail after it was started. If it fails or is fully refunded, the installment is due again. If a payment is disputed with a bank or card company, we may recover the disputed rent from the owner who received it, and the renter still owes any rent that is due under the lease.</li>
               <li class="mb-2">• <strong>Memberships:</strong> Memberships renew automatically until cancelled, and a cancellation takes effect at the end of the paid period. Memberships bought in the iOS app are billed by Apple and cancelled in your Apple Account settings. Memberships bought in the Android app are billed by Google and cancelled in Google Play. Refunds for them are decided by Apple or Google.</li>
+              <li class="mb-2">• <strong>Background Checks:</strong> The owner pays for the checks they chose, after the renter approved. The price covers the company's charge, Krenter's service fee and any tax or payment processing. If a check cannot be done, we refund the price of that check. A check that was done is not refunded because of its result.</li>
               <li class="mb-2">• <strong>Disputed Charges:</strong> You must notify us in writing of any billing discrepancies within thirty (30) calendar days of the charge date; failure to do so waives your right to dispute the charge.</li>
             </ul>
           </section>
@@ -271,10 +273,18 @@
 
           <!-- 11. Tenant Screening & FCRA -->
           <section id="section-screening" class="mb-5">
-            <h2 class="h4 fw-bold text-primary mb-3">11. NO TENANT SCREENING</h2>
-              <p>
-                Krenter does not offer credit, criminal or eviction checks and is not a consumer reporting agency. Owners who screen renters elsewhere are responsible for following the Fair Credit Reporting Act (FCRA) and other laws that apply.
-              </p>
+            <h2 class="h4 fw-bold text-primary mb-3">11. BACKGROUND CHECKS BY OTHER COMPANIES</h2>
+            <p>
+              An owner or manager can ask a renter for a background check through Krenter. <strong>Krenter does not carry out these checks itself.</strong> Independent companies do, with one exception for the Aadhaar card, explained below. Krenter asks the renter for permission, passes the request to the company named with each check, and shows its answer. The companies, and what each one receives, are listed on our <a routerLink="/background-checks" class="text-primary fw-semibold">Background Checks page</a>.
+            </p>
+            <ul class="list-unstyled ps-3">
+              <li class="mb-2">• <strong>What Krenter Does Not Do:</strong> We do not visit anyone's home, workplace or address, have staff inspect or approve identity documents, search court, police or credit records ourselves, or write the reports. We do not score or recommend renters or decide who may rent a property. Krenter is not a consumer reporting agency.</li>
+              <li class="mb-2">• <strong>Aadhaar Card:</strong> This is the only check made by Krenter's own software. It automatically checks the digital signature in the QR code of the card and whether the name matches. It does not prove who is holding the card. Krenter is not part of UIDAI and does not act for it.</li>
+              <li class="mb-2">• <strong>The Renter's Permission:</strong> No check starts unless the renter approves it in Krenter. The renter can reject it, and can withdraw the approval until the owner has paid. Renters must give correct details about themselves.</li>
+              <li class="mb-2">• <strong>Results:</strong> Results come from the companies and from public records. They can be incomplete, out of date, wrong, or about another person with the same name. Krenter does not check or guarantee them. A renter who finds a mistake can ask the company that made the report to correct it, and we help them reach it.</li>
+              <li class="mb-2">• <strong>Owner's Duties:</strong> Owners and managers may use a report only to decide about renting to that person, must keep it private, and make the decision themselves. They must follow the laws that apply, such as fair housing and privacy laws and, in the United States, the Fair Credit Reporting Act (FCRA). Under the FCRA, an owner who turns a renter down, or asks for a co-signer, a larger deposit or more rent, because of a report must tell the renter, name the company that made it, and tell them that they can get a free copy and dispute it.</li>
+              <li class="mb-2">• <strong>The Companies' Own Terms:</strong> A company may ask the owner or the renter to accept its own terms and privacy policy, for example on its own page or app.</li>
+            </ul>
           </section>
 
           <hr class="my-4 text-muted opacity-25" />
@@ -317,7 +327,7 @@
           <section id="section-partners" class="mb-5">
             <h2 class="h4 fw-bold text-primary mb-3">15. THIRD-PARTY SERVICES & INTEGRATIONS</h2>
             <p>
-              The Services may contain links or integrations with third-party providers (e.g., payment gateways, cloud hosting partners, mapping APIs). Krenter does not control, endorse, or assume responsibility for the performance, terms, or privacy practices of independent third-party services.
+              The Services may contain links or integrations with third-party providers (e.g., payment gateways, cloud hosting partners, mapping APIs, and the companies that carry out background checks). Krenter does not control, endorse, or assume responsibility for the performance, terms, or privacy practices of independent third-party services.
             </p>
           </section>
 

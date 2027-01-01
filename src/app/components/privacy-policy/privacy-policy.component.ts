@@ -1,6 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { backgroundChecks } from '../../config/background-check-providers';
 import { SeoService } from '../../services/seo.service';
 import { AppButtonsComponent } from '../app-buttons/app-buttons.component';
 
@@ -14,7 +15,9 @@ import { AppButtonsComponent } from '../app-buttons/app-buttons.component';
 export class PrivacyPolicyComponent implements OnInit {
   private readonly seoService = inject(SeoService);
 
-  readonly lastModifiedDate = 'December 28, 2026';
+  readonly lastModifiedDate = 'December 31, 2026';
+  /** The companies only: the Aadhaar check has its own line. */
+  readonly checkCompanies = backgroundChecks.filter(check => check.byCompany);
   readonly contactEmail = 'service@krenter.org';
 
   ngOnInit(): void {

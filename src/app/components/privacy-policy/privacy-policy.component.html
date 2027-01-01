@@ -153,6 +153,7 @@
               <li class="mb-2">• <strong>Financial & Transaction Records:</strong> Rent, deposit and payment history, membership purchases, and the UPI or bank details an owner adds to receive rent in India (stored encrypted). Card and bank details used to pay through Stripe are entered in Stripe's own form and are not seen or stored by Krenter.</li>
                 <li class="mb-2">• <strong>Owners Receiving Rent in the United States:</strong> To open the account that receives rent, Stripe requires the owner's name, address, date of birth, last 4 digits of the Social Security number, and bank account. The identity and bank numbers go from the app directly to Stripe; Krenter does not store them.</li>
               <li class="mb-2">• <strong>Identity Documents:</strong> Documents a renter chooses to upload for the owner to check, such as a government ID or a utility bill.</li>
+              <li class="mb-2">• <strong>Background Checks, Only If You Approve One:</strong> Your full name and, where the check needs it, your father's or a relative's name or your email address, and the time you approved. What you fill in for the check is deleted when the checks are finished. For an Aadhaar card check you scan the QR code of your card: we keep the result, the date of the card and whether the name matches, and never the number, the photo or a copy.</li>
               <li class="mb-2">• <strong>Communications:</strong> Messages between an owner and a renter, maintenance requests, feedback, and support emails. If you report a message, we receive a copy of it, your reason and your contact details, to review it and act on it. The person you report is not told.</li>
             </ul>
 
@@ -160,13 +161,16 @@
             <p>When you use our Site or Mobile App, we process limited technical data:</p>
             <ul class="list-unstyled ps-3">
               <li class="mb-2">• <strong>Device & Network Data:</strong> A push notification token for your device, and the IP address and request details in the server logs of our hosting provider, used for security and troubleshooting.</li>
-              <li class="mb-2">• <strong>No Analytics or Advertising:</strong> The Mobile App contains no analytics, crash reporting or advertising tools, and we do not track you across other apps or websites.</li>
+              <li class="mb-2">• <strong>No Analytics or Advertising:</strong> The Mobile App contains no analytics, crash reporting or advertising tools, and we do not track you across other apps or websites. The code scanner in the Android app (Google ML Kit) sends Google technical data about its use and performance, not what you scan.</li>
               <li class="mb-2">• <strong>Cookies & Browser Storage:</strong> Used on the Site to keep you signed in and remember your preferences.</li>
             </ul>
 
             <h5 class="fw-bold text-dark mt-4">C. Personal Data from Third Parties</h5>
             <p>
               We may obtain information from sign-in providers (Google or Apple, if you choose them), app stores (the status of your membership), and payment providers (the result of a payment).
+            </p>
+            <p>
+              If you are a renter and approve a background check, we also receive its result from the company that carried it out, such as a credit score, or whether court, criminal or eviction records were found. We do not search for these records ourselves.
             </p>
           </section>
 
@@ -192,7 +196,7 @@
                   <tr>
                     <td class="fw-semibold">Camera</td>
                     <td>iOS & Android</td>
-                    <td>Take photos of a property or of documents you want to upload.</td>
+                    <td>Take photos of a property or of documents you want to upload, and scan the QR code of your Aadhaar card for a check you approved.</td>
                     <td>Optional (requested on-demand)</td>
                   </tr>
                   <tr>
@@ -259,6 +263,14 @@
               </div>
               <div class="col-md-6">
                 <div class="p-3 border rounded-3 bg-light h-100">
+                  <h6 class="fw-bold text-dark">Background Checks, With Your Consent</h6>
+                  <p class="small text-muted mb-0">
+                    To pass a check you approved to the company that carries it out, and to show its result to the owner or manager who asked.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 bg-light h-100">
                   <h6 class="fw-bold text-dark">Legal Compliance & Dispute Resolution</h6>
                   <p class="small text-muted mb-0">
                     To satisfy tax, real estate, accounting, and anti-money laundering requirements, and to enforce our Terms of Service.
@@ -282,6 +294,9 @@
               </li>
               <li class="mb-2">
                 • <strong>Service Providers & Infrastructure:</strong> Vendors who run parts of the Services for us, such as cloud hosting, email and SMS delivery, and payment processing. They are named in Section 9.
+              </li>
+              <li class="mb-2">
+                • <strong>Background Checks:</strong> Only after the renter approves, we send the details a check needs to the company that carries it out. The result is shown to the owner and the property's manager, and to the renter when the owner shares it.
               </li>
               <li class="mb-2">
                 • <strong>Legal Compliance & Protection:</strong> When required by subpoenas, court orders, or applicable law, or to protect the safety and property of Krenter, our users, or the public.
@@ -323,11 +338,23 @@
             <ul class="list-unstyled ps-3">
               <li class="mb-2">• <strong>Firebase and Google Cloud (Google LLC):</strong> Sign-in, database, file storage, push notifications, server functions and app verification.</li>
               <li class="mb-2">• <strong>Apple App Store & Google Play:</strong> App distribution, and the sale and renewal of memberships bought in the App.</li>
-              <li class="mb-2">• <strong>Stripe:</strong> Rent payments in the United States, the accounts that pay rent out to owners, and card payments for memberships bought on the web.</li>
-                <li class="mb-2">• <strong>PhonePe:</strong> UPI payments for memberships and for Krenter's service fee in India.</li>
+              <li class="mb-2">• <strong>Stripe:</strong> Rent payments in the United States, the accounts that pay rent out to owners, and card payments for memberships and background checks bought on the web.</li>
+                <li class="mb-2">• <strong>PhonePe:</strong> UPI payments in India for memberships, background checks and Krenter's service fee.</li>
                 <li class="mb-2">• <strong>Google Places:</strong> Address suggestions in the United States.</li>
                 <li class="mb-2">• <strong>India Post and Zippopotam.us:</strong> City and state for a postal code.</li>
             </ul>
+            <h5 id="section-check-companies" class="fw-bold text-dark mt-4">Companies That Carry Out Background Checks</h5>
+            <p>
+              Krenter does not carry out background checks itself, apart from the automatic check of an Aadhaar card's QR code. These companies do, and only when the renter approved. We send nothing for a check marked "not available yet", and we update this list before a new company receives anyone's details.
+            </p>
+            <ul class="list-unstyled ps-3">
+              @for (item of checkCompanies; track item.check + item.country) {
+                <li class="mb-2">• <strong>{{ item.provider }}</strong> ({{ item.check }}, {{ item.country }}{{ item.available ? '' : ', not available yet' }}): {{ item.receives }}</li>
+              }
+            </ul>
+            <p>
+              In the United States, Checkr asks the renter for the rest on its own page, such as the Social Security number. Krenter never receives it. More on our <a routerLink="/background-checks" class="text-primary fw-semibold">Background Checks page</a>.
+            </p>
             <p class="small text-muted">
               We are not responsible for the privacy practices of third-party websites or services linked to our platform. We encourage you to review their independent privacy policies.
             </p>
@@ -341,6 +368,7 @@
             <ul class="list-unstyled ps-3">
               <li class="mb-2">• <strong>Account Profile:</strong> You can review, update, or edit your personal profile information directly within the Krenter web app or mobile app at any time.</li>
               <li class="mb-2">• <strong>Marketing Communications:</strong> You may opt out of receiving promotional emails by clicking the "unsubscribe" link included at the bottom of our emails. Even if you opt out of promotional messages, you will still receive transactional emails related to your account, leases, and payments.</li>
+              <li class="mb-2">• <strong>Background Checks:</strong> You can reject a request, and withdraw your approval until the owner has paid.</li>
               <li class="mb-2">• <strong>Push Notifications:</strong> You can opt in or out of push notifications on your iOS or Android device in your system settings.</li>
               <li class="mb-2">• <strong>Do Not Track (DNT):</strong> Currently, our systems do not alter practices in response to automated "Do Not Track" browser signals due to the absence of a unified industry standard.</li>
             </ul>
@@ -416,6 +444,7 @@
               <ul class="small text-secondary ps-3 mb-0">
                 <li class="mb-1">Your sign-in, profile, payout details, uploaded documents, and any property or lease that is only yours are deleted.</li>
                   <li class="mb-1">Leases, payments and messages shared with another person stay with them, without your contact details. An agreement signed by both people keeps your name and signature, because it is also the other person's contract.</li>
+                  <li class="mb-1">Results of background checks about you are deleted. The owner keeps a record that a check was made and paid for, without your name or what was found. The companies that made the checks keep their own records.</li>
                   <li class="mb-1">Payment providers and app stores keep their own records of payments, as the law requires.</li>
                   <li class="mb-1">Deleting your account does not cancel a membership bought in the App Store or on Google Play. Cancel it there first.</li>
               </ul>
@@ -504,6 +533,11 @@
                     <td class="fw-semibold">Commercial Information (Rental records, payment history)</td>
                     <td>The owner and renter on the lease.</td>
                     <td>Manage rental ledger, track active leases, and tax recordkeeping.</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-semibold">Background Check Data (Only if you approve a check)</td>
+                    <td>The company that carries out the check; the owner and manager who asked for it.</td>
+                    <td>Carry out the check you approved and show its result.</td>
                   </tr>
                   <tr>
                     <td class="fw-semibold">Internet / Network Activity (Device type, logs)</td>

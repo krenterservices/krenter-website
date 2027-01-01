@@ -23,6 +23,12 @@ export const routes: Routes = [
     loadComponent: () => import('./components/download/download.component').then(m => m.DownloadComponent)
   },
   {
+    // Who carries out a background check; sent to renters, owners and the companies
+    path: 'background-checks',
+    loadComponent: () => import('./components/background-checks/background-checks.component').then(m => m.BackgroundChecksComponent)
+  },
+  { path: 'background-check', redirectTo: 'background-checks', pathMatch: 'full' },
+  {
     path: 'delete-account',
     loadComponent: () =>
       import('./components/delete-account/delete-account.component').then(

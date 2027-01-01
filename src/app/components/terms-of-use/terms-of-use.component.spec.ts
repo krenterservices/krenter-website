@@ -53,11 +53,20 @@ describe('TermsOfUseComponent', () => {
     expect(contactSection?.textContent).toContain('service@krenter.org');
   });
 
-  it('should name the company, explain rent payments and offer no tenant screening', () => {
+  it('should name the company, explain rent payments', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.textContent).toContain('ONE FAMILY SERVICES LLC');
     expect(compiled.textContent).not.toContain('Krenter, Inc.');
     expect(compiled.querySelector('#section-payments')?.textContent).toContain('Stripe Connected Account Agreement');
-    expect(compiled.querySelector('#section-screening')?.textContent).toContain('does not offer credit');
+  });
+
+  it('should say that other companies carry out background checks', () => {
+    const section = (fixture.nativeElement as HTMLElement).querySelector('#section-screening')!;
+    expect(section.textContent).toContain('Krenter does not carry out these checks itself');
+    expect(section.textContent).toContain("do not visit anyone's home");
+    expect(section.textContent).toContain('unless the renter approves');
+    expect(section.textContent).toContain('FCRA');
+    expect(section.querySelector('a[href="/background-checks"]')).toBeTruthy();
+    expect((fixture.nativeElement as HTMLElement).textContent).not.toMatch(/no tenant screening/i);
   });
 });

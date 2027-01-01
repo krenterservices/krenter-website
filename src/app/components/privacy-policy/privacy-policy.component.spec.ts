@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { backgroundChecks } from '../../config/background-check-providers';
 import { PrivacyPolicyComponent } from './privacy-policy.component';
 
 describe('PrivacyPolicyComponent', () => {
@@ -50,7 +51,18 @@ describe('PrivacyPolicyComponent', () => {
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(text).not.toContain('Krenter, Inc.');
     expect(text).not.toContain('krenter.app');
-    expect(text).not.toMatch(/credit bureau|screening|crash logs/i);
+    expect(text).not.toMatch(/employment history|crash logs/i);
     expect(text).toContain('Mumbai');
+  });
+
+  it('should list every company that carries out background checks', () => {
+    const section = (fixture.nativeElement as HTMLElement).querySelector('#section-third-parties')!;
+    const lines = Array.from(section.querySelectorAll('li'), li => li.textContent ?? '');
+    for (const check of backgroundChecks.filter(c => c.byCompany)) {
+      const line = lines.find(text => text.includes(check.provider) && text.includes(check.check));
+      expect(line).toContain(check.receives);
+      expect(line?.includes('not available yet')).toBe(!check.available);
+    }
+    expect(section.textContent).toContain('only when the renter approved');
   });
 });
